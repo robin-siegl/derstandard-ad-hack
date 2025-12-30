@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "DerStandard Overflow Fix",
+  "version": "1.0.0",
+  "description": "Removes overflow:hidden from body on derstandard.at",
+  "content_scripts": [
+    {
+      "matches": ["*://www.derstandard.at/*", "*://derstandard.at/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
