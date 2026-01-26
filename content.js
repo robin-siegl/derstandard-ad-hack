@@ -1,4 +1,9 @@
 (() => {
+  // Do nothing on /jetzt -> liveticker pages break
+  if (window.location.pathname.startsWith("/jetzt")) {
+    return;
+  }
+
   const fixOverflow = () => {
     const body = document.body;
     const html = document.documentElement;
@@ -36,7 +41,6 @@
   const observer = new MutationObserver(() => fixOverflow());
 
   const start = () => {
-    // documentElement exists immediately; body might appear slightly later
     observer.observe(document.documentElement, {
       attributes: true,
       subtree: true,
@@ -52,10 +56,5 @@
     }, 250);
   };
 
-  // Ensure we start even if body isn't ready yet
-  if (document.readyState === "loading") {
-    start();
-  } else {
-    start();
-  }
+  start();
 })();
